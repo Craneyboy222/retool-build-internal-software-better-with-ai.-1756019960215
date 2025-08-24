@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: enterprise-app
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: enterprise-app
+  endpoints:
+  - port: http
+    interval: 30s

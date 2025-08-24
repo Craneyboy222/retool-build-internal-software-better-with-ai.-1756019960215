@@ -1,0 +1,26 @@
+load_balancer:
+  type: 'round_robin'
+  instances: 3
+  auto_scale:
+    min_instances: 2
+    max_instances: 10
+    cpu_threshold: 70
+
+database:
+  connection_pooling:
+    max_connections: 20
+    min_connections: 5
+
+cdn:
+  provider: 'aws_cloudfront'
+  static_assets_path: '/public'
+
+monitoring:
+  prometheus:
+    scrape_interval: '15s'
+  grafana:
+    dashboards:
+      - name: 'API Performance'
+        panels:
+          - title: 'Request Duration'
+          - title: 'Error Rate'

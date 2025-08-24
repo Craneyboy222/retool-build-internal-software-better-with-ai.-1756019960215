@@ -1,0 +1,44 @@
+load_balancer:
+  type: nginx
+  config:
+    upstream:
+      server1: localhost:3001
+      server2: localhost:3002
+    load_balancing_method: round_robin
+
+cdn:
+  provider: cloudflare
+  settings:
+    cache_static_content: true
+    minify_js_css: true
+    image_optimization: true
+
+autoscaling:
+  enabled: true
+  min_replicas: 2
+  max_replicas: 10
+  target_cpu_utilization: 70
+
+monitoring:
+  prometheus:
+    scrape_interval: 15s
+    scrape_timeout: 10s
+  grafana:
+    datasource:
+      type: prometheus
+      url: http://localhost:9090
+
+performance_testing:
+  tool: k6
+  scenarios:
+    default:
+      executor: 'ramping-vus'
+      startVUs: 0
+      stages:
+        - duration: '5m'
+          target: 100
+        - duration: '10m'
+          target: 200
+        - duration: '5m'
+          target: 0
+      gracefulStop: '30s'

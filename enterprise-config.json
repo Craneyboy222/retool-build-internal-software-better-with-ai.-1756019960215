@@ -1,0 +1,13 @@
+{
+  "security": {
+    "useHttps": true,
+    "contentSecurityPolicy": "default-src 'self'",
+    "cors": {
+      "origin": "*",
+      "methods": ["GET", "POST"]
+    }
+  },
+  "performance": {
+    "cacheControl": "public, max-age=31536000"
+  }
+}
